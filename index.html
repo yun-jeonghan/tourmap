@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TourMap | OpenStreetMap 시각화</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="hero">
+          <p class="eyebrow">OpenStreetMap · 수도권 일부 지역</p>
+          <h1>TourMap</h1>
+          <p class="lead">
+            지도 타일 위에 OSM POI와 경계 데이터를 올려서,
+            서울·인천·경기 일부 구역을 빠르게 훑어볼 수 있는 시각화 페이지.
+          </p>
+        </div>
+
+        <section class="panel">
+          <h2>지역 선택</h2>
+          <div id="region-list" class="region-list"></div>
+        </section>
+
+        <section class="panel stats-panel">
+          <h2>데이터 요약</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">불러온 요소</span>
+              <strong id="stat-count">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">포인트</span>
+              <strong id="stat-points">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">선/면</span>
+              <strong id="stat-shapes">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">마지막 갱신</span>
+              <strong id="stat-updated">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>상태</h2>
+          <p id="status" class="status">지역을 고르는 중...</p>
+          <div id="legend" class="legend"></div>
+        </section>
+      </aside>
+
+      <main class="map-wrap">
+        <div id="map"></div>
+        <div class="floating-card">
+          <p id="region-title" class="floating-title">Loading...</p>
+          <p id="region-description" class="floating-description"></p>
+        </div>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
